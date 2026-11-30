@@ -1,73 +1,54 @@
-# Welcome to your Lovable project
+# Umer Karachiwala, portfolio
 
-## Project info
+Source for my personal site, live at https://umer-karachiwala.com/.
 
-**URL**: https://lovable.dev/projects/45b09eb8-efe3-400d-be73-19b76d9c20ce
+The site has five pages: Home, Work, Experience, About and Contact. Most of the copy (projects, roles, links) lives in `src/content.ts`, so updating the site usually means editing that one file.
 
-## How can I edit this code?
+## Stack
 
-There are several ways of editing your application.
+- React 18 and TypeScript, built with Vite
+- Tailwind CSS
+- A small client-side router in `src/pages.ts` (clean paths like `/work`; old `/#/work` links still resolve)
+- Vercel Analytics
+- One Vercel serverless function, `api/notify.ts`, which sends an email through Gmail SMTP with Nodemailer when it receives a POST
 
-**Use Lovable**
+## Project layout
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/45b09eb8-efe3-400d-be73-19b76d9c20ce) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```
+src/
+  App.tsx          page switching and history handling
+  pages.ts         page list and path-to-page mapping
+  content.ts       site copy and links
+  components/      Hero, Work, Experience, About/Contact, Topbar, shared UI
+api/
+  notify.ts        Vercel function (needs EMAIL_USER and EMAIL_PASS)
+public/            favicons, Open Graph image, CV PDF
+vercel.json        rewrites every non-API path to index.html
 ```
 
-**Edit a file directly in GitHub**
+## Run locally
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+You need Node.js 18 or newer.
 
-**Use GitHub Codespaces**
+```sh
+git clone git@github.com:Umer-2612/Umer_Portfolio.git
+cd Umer_Portfolio
+npm install
+npm run dev        # http://localhost:8080
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Other scripts:
 
-## What technologies are used for this project?
+```sh
+npm run build      # production build into dist/
+npm run preview    # serve the production build
+npm run lint       # ESLint
+```
 
-This project is built with:
+`npm run dev` only serves the frontend. To run the `api/` function locally, use `vercel dev` with `EMAIL_USER` and `EMAIL_PASS` set.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Deployment
 
-## How can I deploy this project?
+The site is hosted on Vercel, which is connected to this repository and deploys `main` to production on every push. `vercel.json` rewrites every path except `/api/`, `/assets/` and `/_vercel/` to `index.html`, so a direct link to `/work` or `/contact` loads the right page.
 
-Simply open [Lovable](https://lovable.dev/projects/45b09eb8-efe3-400d-be73-19b76d9c20ce) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+`EMAIL_USER` and `EMAIL_PASS` are set as Vercel environment variables and are not committed.
